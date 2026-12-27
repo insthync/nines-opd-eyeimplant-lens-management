@@ -4,8 +4,8 @@ Updated: 2026-12-27 (Asia/Bangkok)
 
 ## Production service (2026-12-27)
 
-- `nopd2.insthync.com` now runs through the systemd service `eyeimplant-lens`: it starts at boot, restarts after a crash, and calls `scripts/start-pocketbase.sh --http 127.0.0.1:8092 --skip-download`.
-- Restart with `systemctl restart eyeimplant-lens`, including after pulling code. Do not start the app by hand on that server; two copies would clash.
+- `nopd2.insthync.com` now runs through the systemd service `9-eyeimplant-lens`: it starts at boot, restarts after a crash, and calls `scripts/start-pocketbase.sh --http 127.0.0.1:8092 --skip-download`.
+- Restart with `systemctl restart 9-eyeimplant-lens`, including after pulling code. Do not start the app by hand on that server; two copies would clash.
 - Verified: clean service restart, live site and health endpoint respond, `/pocketbase/pb_data/data.db` and `/.git/config` return 404. A full server reboot was not tested.
 - The server runs commit `f5d9a56`; the later `d06f879` only changes documentation. No app code or schema was changed.
 
